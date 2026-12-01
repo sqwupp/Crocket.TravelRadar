@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07111f" />
+    <meta
+      name="description"
+      content="CROCKET.TRAVEL — live aircraft tracking and flight intelligence"
+    />
+    <title>CROCKET.TRAVEL — Flight Tracking</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <div id="root" class="app-shell">
+      <aside class="sidebar" id="mobile-navigation" aria-label="Main navigation">
+        <div class="brand">
+          <div class="brand-word">CROCKET<span>.TRAVEL</span></div>
+          <button class="mobile-close" data-action="close-menu" aria-label="Закрыть меню">×</button>
+        </div>
+        <nav aria-label="Разделы сайта">
+          <a href="/" data-link data-nav><span aria-hidden="true">⌂</span><span>Home</span></a>
+          <a href="/radar" data-link data-nav><span aria-hidden="true">◉</span><span>Radar</span></a>
+          <a href="/favorites" data-link data-nav><span aria-hidden="true">♡</span><span>Favorites</span></a>
+          <a href="/airports" data-link data-nav><span aria-hidden="true">⌖</span><span>Airports</span></a>
+          <a href="/profile" data-link data-nav><span aria-hidden="true">◉</span><span>Profile</span></a>
+          <a href="/settings" data-link data-nav><span aria-hidden="true">⚙</span><span>Settings</span></a>
+        </nav>
+        <div class="sidebar-sky">
+          <div class="sky-caption">Track the skies.<br />Explore the world.</div>
+        </div>
+        <div class="sidebar-bottom">
+          <div class="user-mini">
+            <div class="avatar" data-shell-avatar>G</div>
+            <div class="user-copy">
+              <b data-shell-name>Guest mode</b>
+              <small data-shell-status>Guest</small>
+            </div>
+            <button data-action="sign-out" data-shell-sign-out title="Выйти" hidden>↪</button>
+            <a href="/auth" data-link data-shell-user-sign-in title="Войти">↪</a>
+          </div>
+        </div>
+      </aside>
+      <main class="main-area">
+        <header class="topbar">
+          <button
+            class="mobile-menu"
+            data-action="open-menu"
+            aria-label="Открыть меню"
+            aria-controls="mobile-navigation"
+          >☰</button>
+          <div class="topbar-spacer"></div>
+          <div class="top-actions">
+            <span class="top-live"><i></i> LIVE NETWORK</span>
+            <a class="sign-in" href="/auth" data-link data-shell-sign-in>Sign in ↗</a>
+          </div>
+        </header>
+        <div class="page-content">
+          <div class="home-page">
+            <section class="home-hero">
+              <div class="home-copy">
+                <div class="home-eyebrow"><span></span> CROCKET.TRAVEL <i></i> FLIGHT TRACKING</div>
+                <h1>Где сейчас <span>ваш рейс?</span></h1>
+                <p class="home-description">
+                  Введите номер рейса, чтобы открыть его маршрут, аэропорты, статус и доступные
+                  данные о полёте.
+                </p>
+                <form class="home-flight-form" data-form="flight-search">
+                  <div class="home-flight-input">
+                    <span>⌕</span>
+                    <input
+                      name="flightNumber"
+                      placeholder="Введите номер рейса · например SU1234"
+                      aria-label="Номер рейса"
+                      autocomplete="off"
+                    />
+                  </div>
+                  <button class="home-track-button">Найти рейс →</button>
+                </form>
+                <div class="home-form-message" id="home-message" role="alert"></div>
+                <div class="home-example">
+                  ПОПРОБУЙТЕ:
+                  <button data-action="example-flight" data-value="SU1234">SU1234</button>
+                  <button data-action="example-flight" data-value="TK415">TK415</button>
+                  <button data-action="example-flight" data-value="LH1447">LH1447</button>
+                </div>
+                <div class="home-bottom-links">
+                  <a href="/radar" data-link>◉ Смотреть живой радар →</a>
+                  <a href="/airports" data-link>⌖ Каталог аэропортов →</a>
+                </div>
+              </div>
+              <div class="home-visual" aria-hidden="true">
+                <div class="home-visual-glow"></div>
+                <div class="home-globe">
+                  <div class="home-globe-line line-one"></div>
+                  <div class="home-globe-line line-two"></div>
+                  <div class="home-globe-line line-three"></div>
+                </div>
+                <div class="home-flight-path">
+                  <span class="home-path-point point-a"></span>
+                  <span class="home-path-point point-b"></span>
+                  <span class="home-flight-plane">✈</span>
+                </div>
+                <div class="home-visual-card">
+                  <span>FLIGHT SEARCH</span>
+                  <b>One number.</b>
+                  <b>All the details.</b>
+                  <small>Routes · Airports · Flight status</small>
+                </div>
+                <div class="home-visual-coordinate">LIVE AVIATION DATA<br />GLOBAL COVERAGE</div>
+              </div>
+            </section>
+            <footer class="home-footer">
+              <span>TRACK THE SKIES. EXPLORE THE WORLD.</span>
+              <span>REAL FLIGHTS · REAL DATA</span>
+            </footer>
+          </div>
+        </div>
+      </main>
+    </div>
+    <script type="module" src="/src/app.js"></script>
+  </body>
+</html>

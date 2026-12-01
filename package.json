@@ -1,0 +1,19 @@
+{
+  "name": "skytrace4",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n API,WEB -c blue,green \"npm run dev --workspace=skytrace-server\" \"npm run dev --workspace=skytrace-client\"",
+    "build": "npm run build --workspace=skytrace-client",
+    "start": "npm run start --workspace=skytrace-server",
+    "format": "prettier --write \"**/*.{js,css,html,json}\" --ignore-path .gitignore"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "prettier": "^3.10.1"
+  }
+}
