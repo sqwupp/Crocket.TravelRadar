@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "node --watch src/index.js",
+    "dev:vm": "PORT=8080 node --watch src/index.js",
     "start": "node src/index.js",
     "import:airports": "node src/importAirports.js"
   },

@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
+    "dev:vm": "vite --host 0.0.0.0 --mode vm",
     "build": "vite build"
   },
   "dependencies": {

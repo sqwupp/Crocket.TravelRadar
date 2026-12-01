@@ -18,8 +18,12 @@ import {
 } from './database.js';
 
 const app = express();
-const PORT = Number(process.env.PORT || 4000);
+const PORT = Number(process.env.PORT || 8080);
 const JWT_SECRET = process.env.JWT_SECRET;
+const clientOrigins = [
+  ...(process.env.CLIENT_ORIGIN || 'http://localhost:5173').split(','),
+  'http://192.168.145.6:18003',
+].map((origin) => origin.trim()).filter(Boolean);
 const exactPattern = (value) =>
   String(value)
     .trim()
@@ -27,7 +31,7 @@ const exactPattern = (value) =>
 app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
 app.use(
   cors({
-    origin: (process.env.CLIENT_ORIGIN || 'http://localhost:5173').split(','),
+    origin: clientOrigins,
     credentials: true,
   }),
 );
@@ -1255,8 +1259,8 @@ async function initializeHistoryCollector() {
   }
 }
 
-app.listen(PORT, () => {
-  console.log(`CROCKET.TRAVEL API listening on http://localhost:${PORT}`);
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`CROCKET.TRAVEL API listening on 0.0.0.0:${PORT}`);
   initializeHistoryCollector();
   const retryTimer = setInterval(() => {
     if (!historyCollectorStarted) initializeHistoryCollector();

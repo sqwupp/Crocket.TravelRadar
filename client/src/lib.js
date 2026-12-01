@@ -1,4 +1,6 @@
 const TOKEN_KEY = 'skytrace-token';
+const API_BASE_URL =
+  import.meta.env.MODE === 'vm' ? 'http://192.168.145.6:19003' : '';
 export function getToken() {
   return localStorage.getItem(TOKEN_KEY);
 }
@@ -8,7 +10,7 @@ export function setToken(token) {
 }
 export async function api(path, options = {}) {
   const token = getToken();
-  const response = await fetch(`/api${path}`, {
+  const response = await fetch(`${API_BASE_URL}/api${path}`, {
     ...options,
     headers: {
       'Content-Type': 'application/json',
