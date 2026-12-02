@@ -1077,7 +1077,7 @@ app.put('/api/profile', auth, async (req, res) => {
 app.get('/api/settings', auth, async (req, res) => {
   try {
     const profile = await Profile.findByPk(req.user.id, { attributes: ['preferences'] });
-    res.json({ settings: profile?.preferences || {} });
+    res.json({ settings: { ...(profile?.preferences || {}), theme: 'dark' } });
   } catch (e) {
     res.status(500).json({ error: e.message });
   }
@@ -1090,7 +1090,7 @@ app.put('/api/settings', auth, async (req, res) => {
         : 90,
       speedUnit: req.body?.speedUnit === 'knots' ? 'knots' : 'kmh',
       altitudeUnit: req.body?.altitudeUnit === 'm' ? 'm' : 'ft',
-      theme: req.body?.theme === 'light' ? 'light' : 'dark',
+      theme: 'dark',
     };
     const [profile] = await Profile.findOrCreate({
       where: { user_id: req.user.id },
