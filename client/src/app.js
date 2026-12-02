@@ -43,6 +43,7 @@ function readPrefs() {
     return {
       ...DEFAULT_PREFS,
       ...JSON.parse(localStorage.getItem('skytrace-preferences') || '{}'),
+      theme: 'dark',
     };
   } catch {
     return { ...DEFAULT_PREFS };
@@ -142,9 +143,7 @@ function pageSettings() {
     <label>Частота обновления интерфейса<select name="refreshSeconds" data-setting><option value="90">90 секунд (рекомендуется)</option><option value="120">120 секунд</option><option value="180">180 секунд</option></select><small>Фактический запрос не будет чаще лимита OpenSky.</small></label>
     <label>Единицы скорости<select name="speedUnit" data-setting><option value="kmh">км/ч</option><option value="knots">узлы (kt)</option></select><small>Применяется к карточкам самолётов.</small></label>
     <label>Единицы высоты<select name="altitudeUnit" data-setting><option value="ft">футы (ft)</option><option value="m">метры (m)</option></select><small>Применяется к списку и карточке самолёта.</small></label>
-    <label>Тема интерфейса<select name="theme" data-setting><option value="dark">Тёмная</option><option value="light">Светлая</option></select><small>Тема применяется после сохранения.</small></label>
-    <div class="settings-actions"><button class="btn primary" data-action="save-settings">Сохранить настройки</button><button class="btn ghost" data-action="reset-settings">Сбросить</button></div><div id="settings-message"></div></div>
-    <div class="content-card"><h3>Подключение сервисов</h3><p class="muted">Регистрация на сайте и доступ к данным аэропортов — разные вещи. Для каталога аэропортов и расписаний нужен API-ключ Aviationstack. Состояние подключения смотрите в server/.env и на странице API /api/health.</p></div>`;
+    <div class="settings-actions"><button class="btn primary" data-action="save-settings">Сохранить настройки</button><button class="btn ghost" data-action="reset-settings">Сбросить</button></div><div id="settings-message"></div></div>`;
 }
 
 function render() {
@@ -796,7 +795,7 @@ async function loadSettings() {
   if (state.user) {
     try {
       const data = await api('/settings');
-      state.prefs = { ...readPrefs(), ...(data.settings || {}) };
+      state.prefs = { ...readPrefs(), ...(data.settings || {}), theme: 'dark' };
       localStorage.setItem('skytrace-preferences', JSON.stringify(state.prefs));
       document.documentElement.dataset.theme = state.prefs.theme;
     } catch (error) {
